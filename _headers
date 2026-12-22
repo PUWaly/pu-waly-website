@@ -12,3 +12,10 @@
   Cache-Control: no-cache
 /hub-data.js
   Cache-Control: no-cache
+
+/network.html
+  Cache-Control: no-cache
+/network
+  Cache-Control: no-cache
+/board.js
+  Cache-Control: no-cache

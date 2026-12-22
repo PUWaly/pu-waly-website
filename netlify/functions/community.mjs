@@ -88,5 +88,12 @@ export async function handle(req,db,key){
  return reply({ok:true})
  }catch(err){return reply({},err.message==='storage'?503:err.message==='conflict'?409:400)}
 }
-export default req=>handle(req,process.env.COMMUNITY_ENABLED==='1'&&postgres(process.env.SUPABASE_URL,process.env.SUPABASE_SECRET),process.env.MODERATOR_TOKEN)
+export default req=>{
+ const {COMMUNITY_ENABLED,SUPABASE_URL,SUPABASE_SECRET,MODERATOR_TOKEN}=process.env
+ const db=postgres(SUPABASE_URL,SUPABASE_SECRET)
+ // Categorical operational logs only. Never log credentials, URLs, or user content.
+ const reason=COMMUNITY_ENABLED!=='1'?'switch-disabled':!SUPABASE_URL?'url-missing':!SUPABASE_SECRET?'secret-missing':!db?'url-invalid':!MODERATOR_TOKEN||MODERATOR_TOKEN.length<32?'moderator-token-missing-or-short':null
+ if(reason){console.warn('PUWALY_COMMUNITY_CONFIG: '+reason);return reply({open:false},503)}
+ return handle(req,db,MODERATOR_TOKEN)
+}
 export const config={rateLimit:{windowLimit:15,windowSize:60,aggregateBy:['ip']}}

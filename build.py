@@ -15,10 +15,7 @@ with tempfile.TemporaryDirectory(dir=root,prefix='.pu-waly-stage-') as tmp:
             shutil.copyfile(f,stage/f.name)
     subprocess.run([sys.executable,'-B','render12.py',*sys.argv[1:]],cwd=stage,check=True)
     base=(sys.argv[1] if len(sys.argv)>1 else os.getenv('SITE_URL') or os.getenv('URL','')).rstrip('/')
-    apply(stage/'dist',base)
-    if os.getenv("COMMUNITY_ENABLED")=="1":
-        page=stage/"dist/network.html"
-        page.write_text(page.read_text(encoding="utf8").replace("</head>",'<meta name="community-api" content="enabled"></head>'),encoding="utf8")
+    apply(stage/'dist',base,community_enabled=os.getenv("COMMUNITY_ENABLED")=="1")
     old=stage/'old'
     if dest.exists():dest.rename(old)
     try:(stage/'dist').rename(dest)

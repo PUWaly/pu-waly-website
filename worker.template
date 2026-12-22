@@ -24,7 +24,7 @@ self.addEventListener('fetch',e=>{
     return new Response(html.replace('<head>','<head><base href="../">').replace('id="programDetail"','id="programDetail" data-code="'+program[1]+'"'),{headers:{'Content-Type':'text/html; charset=utf-8'}})
    }
   }
-  if(['notices.js','approved.js','hub-data.js'].includes(path)){
+  if(['network.html','board.js','notices.js','approved.js','hub-data.js'].includes(path)){
    try{const res=await fetch(new Request(e.request,{cache:'no-store'}));if(res.ok){await cache.put(own(path),res.clone());return res}}catch{}
   }
   const cached=await cache.match(own(path));if(cached)return cached;

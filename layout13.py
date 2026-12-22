@@ -150,7 +150,7 @@ def migrate(path,from_html):
     # Legacy fragment IDs must remain available. SVG markup stays untouched.
     return shell(page,title,"",head=head,main=main,attrs=attrs,extra=tails,skip_target=("programs/"+path.name if path.parent.name=="programs" else ""))
 
-def apply(out,base=""):
+def apply(out,base="",community_enabled=False):
     out=Path(out)
     prior=(out/"index.html").read_text(encoding="utf8")
     # The advanced contextual search remains available; the V13 homepage is the default route.
@@ -189,6 +189,10 @@ def apply(out,base=""):
         f=out/"sitemap.xml"
         xml=f.read_text(encoding="utf8")
         f.write_text(xml.replace("</urlset>","".join('<url><loc>'+html.escape(base+"/"+x)+'</loc></url>\n' for x in ["guidance.html","explore13.html","library13.html"])+"</urlset>"),encoding="utf8")
+    # Apply the runtime feature marker before deriving the cache version.
+    if community_enabled:
+        page=out/"network.html"
+        page.write_text(page.read_text(encoding="utf8").replace("</head>",'<meta name="community-api" content="enabled"></head>'),encoding="utf8")
     worker=(out.parent/"worker.template").read_text(encoding="utf8")
     assets=sorted(p.name for p in out.iterdir() if p.is_file() and p.suffix in {".html",".js",".css",".ttf",".png",".svg",".jpg",".webmanifest"} and p.name!="sw.js")
     digest=hashlib.sha256(worker.encode())
