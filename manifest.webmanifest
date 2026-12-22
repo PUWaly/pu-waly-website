@@ -1,0 +1,45 @@
+{
+  "id": "./",
+  "name": "PU Waly \u00b7 Punjab University Free Student Guidance",
+  "short_name": "PU Waly",
+  "description": "Independent admission, study and campus tools for Punjab University students.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#071d49",
+  "background_color": "#f3f6fa",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-mask.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ask PU Waly",
+      "url": "./me.html#ask"
+    },
+    {
+      "name": "Community",
+      "url": "./index.html#community"
+    },
+    {
+      "name": "Saved degrees",
+      "url": "./planner.html#saved"
+    }
+  ]
+}

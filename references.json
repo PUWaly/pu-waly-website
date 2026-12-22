@@ -1,0 +1,148 @@
+{
+  "version": 9,
+  "checked": "2026-12-21",
+  "sources": {
+    "admissions": "https://pu.edu.pk/home/admission_notices",
+    "rules": "https://pu.edu.pk/downloads/Admission-Regulations-Book.pdf",
+    "fees": "https://pu.edu.pk/downloads/Dues-Fee-Schedule-for-the-Year-2026-27.pdf",
+    "lists": "https://pu.edu.pk/home/merit_lists",
+    "graduate": "https://pu.edu.pk/home/admission_notice/726",
+    "calendar": "https://pu.edu.pk/page/detail/calendar-2026-27-semester-system-exams.html",
+    "complaints": "https://pu.edu.pk/dsa/complaint.html",
+    "results": "https://pu.edu.pk/home/results/",
+    "transport": "https://pu.edu.pk/page/show/PU-Routes-Buses.html",
+    "scholarship": "https://scholarships.pu.edu.pk/",
+    "library": "https://pu.edu.pk/faq/ans/66",
+    "contacts": "https://pu.edu.pk/page/show/contact-us.html",
+    "archive": "https://pu.edu.pk/downloads/Merit-of-Last-Year-2025.pdf",
+    "holiday": "https://pu.edu.pk/home/section/exam/17674"
+  },
+  "formulas": [
+    [
+      "BS Computer Science",
+      "Old Campus",
+      "Morning",
+      "2026–27",
+      "Open merit",
+      75,
+      25,
+      147
+    ],
+    [
+      "BS Computer Science",
+      "Old Campus",
+      "Self-supporting",
+      "2026–27",
+      "Open merit",
+      75,
+      25,
+      147
+    ],
+    [
+      "BS Computer Science",
+      "New Campus",
+      "Morning",
+      "2026–27",
+      "Open merit",
+      75,
+      25,
+      147
+    ],
+    [
+      "BS Archaeology",
+      "New Campus",
+      "Morning",
+      "2026–27",
+      "Open merit",
+      75,
+      25,
+      38
+    ],
+    [
+      "BSc Electrical Engineering",
+      "New Campus",
+      "Morning",
+      "2026–27",
+      "Open merit",
+      67,
+      33,
+      83
+    ]
+  ],
+  "cutoffs": [
+    {
+      "program": "BS Computer Science",
+      "level": "First semester",
+      "campus": "New Campus",
+      "shift": "Morning",
+      "category": "Open merit",
+      "session": "2023",
+      "round": "List 1",
+      "score": 92.37,
+      "url": "https://pu.edu.pk/document/merit/First-Merit-List-BSCS-2023-New-Campus269.pdf",
+      "published": null,
+      "checked": "2026-12-21"
+    },
+    {
+      "program": "BS Computer Science",
+      "level": "First semester",
+      "campus": "New Campus",
+      "shift": "Morning",
+      "category": "Open merit",
+      "session": "2025",
+      "round": "List 4",
+      "score": 88.81,
+      "url": "https://pucit.edu.pk/wp-content/uploads/2025/08/4th-Merit-List-Computer-Science-New-Campus-Morning.pdf",
+      "published": null,
+      "checked": "2026-12-21"
+    },
+    {
+      "program": "BS Computer Science",
+      "level": "First semester",
+      "campus": "Old Campus",
+      "shift": "Morning",
+      "session": "2025",
+      "category": "Open merit",
+      "round": "List 3",
+      "score": 88.52,
+      "url": "https://pucit.edu.pk/wp-content/uploads/2025/08/3rd-Merit-List-Computer-Science-Old-Campus-Morning.pdf",
+      "published": null,
+      "checked": "2026-12-21",
+      "listedCount": 30
+    },
+    {
+      "program": "BS Computer Science",
+      "level": "First semester",
+      "campus": "Old Campus",
+      "shift": "Morning",
+      "session": "2025",
+      "category": "Open merit",
+      "round": "List 4",
+      "score": 88.11,
+      "url": "https://pucit.edu.pk/wp-content/uploads/2025/08/4th-Merit-List-Computer-Science-Old-Campus-Morning.pdf",
+      "published": null,
+      "checked": "2026-12-21",
+      "listedCount": 12
+    },
+    {
+      "program": "BS Computer Science",
+      "level": "First semester",
+      "campus": "New Campus",
+      "shift": "Self-supporting",
+      "session": "2025",
+      "category": "Open merit",
+      "round": "List 2",
+      "score": 86.96,
+      "url": "https://pucit.edu.pk/wp-content/uploads/2025/08/2nd-Merit-List-Computer-Science-Self-Supporting-New-Campus.pdf",
+      "published": null,
+      "checked": "2026-12-21",
+      "listedCount": 45
+    }
+  ],
+  "facultyListSources": [
+    "https://pucit.edu.pk/wp-content/uploads/2025/08/4th-Merit-List-Computer-Science-New-Campus-Morning.pdf",
+    "https://pucit.edu.pk/wp-content/uploads/2025/08/3rd-Merit-List-Computer-Science-Old-Campus-Morning.pdf",
+    "https://pucit.edu.pk/wp-content/uploads/2025/08/4th-Merit-List-Computer-Science-Old-Campus-Morning.pdf",
+    "https://pucit.edu.pk/wp-content/uploads/2025/08/2nd-Merit-List-Computer-Science-Self-Supporting-New-Campus.pdf"
+  ]
+}

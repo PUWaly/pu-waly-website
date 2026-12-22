@@ -1,0 +1,37 @@
+const PREFIX='puwaly-6-'+new URL(self.registration.scope).pathname+'-';
+const C=PREFIX+'guide9-'+'__BUILD__',files=__FILES__;
+const base=self.registration.scope;
+const own=path=>new URL(path,base).href;
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const cache=await caches.open(C);
+ await cache.addAll(files.filter(x=>!['student-data.js','contacts-data.js','opportunities-data.js','programs-data.js'].includes(x)).map(f=>new Request(own(f),{cache:'reload'})));
+ await self.skipWaiting();
+})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ for(const name of await caches.keys())if(name.startsWith(PREFIX)&&name!==C)await caches.delete(name);
+ await self.clients.claim();
+})()));
+self.addEventListener('fetch',e=>{
+ if(e.request.method!=='GET'||!e.request.url.startsWith(base))return;
+ const path=e.request.url.slice(base.length).split(/[?#]/)[0]||'index.html';
+ const program=/^programs\/(\d+)\.html$/.exec(path);
+ if(!files.includes(path)&&!program)return;
+ e.respondWith((async()=>{
+  const cache=await caches.open(C);
+  if(program){
+   try{return await fetch(e.request)}catch{
+    const html=await (await cache.match(own('program.html'))).text();
+    return new Response(html.replace('<head>','<head><base href="../">').replace('id="programDetail"','id="programDetail" data-code="'+program[1]+'"'),{headers:{'Content-Type':'text/html; charset=utf-8'}})
+   }
+  }
+  if(['notices.js','approved.js','hub-data.js'].includes(path)){
+   try{const res=await fetch(new Request(e.request,{cache:'no-store'}));if(res.ok){await cache.put(own(path),res.clone());return res}}catch{}
+  }
+  const cached=await cache.match(own(path));if(cached)return cached;
+  const res=await fetch(e.request);if(res.ok)await cache.put(own(path),res.clone());return res
+ })())
+});
+self.addEventListener('notificationclick',e=>{
+ e.notification.close();
+ e.waitUntil(self.clients.openWindow(own('me.html#alerts')))
+});

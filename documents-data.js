@@ -1,0 +1,8 @@
+const PU_WALY_DOCUMENTS = [
+  {id:'historical-merit-2025',title:'Punjab University Historical Merit — 2025',category:'Historical Admission Reference',year:'2025',resourceType:'Historical Merit Record',url:'https://pu.edu.pk/downloads/Merit-of-Last-Year-2025.pdf',sourceLabel:'University of the Punjab',historical:true,featured:false,note:'Historical reference only. Previous-year merit does not predict or guarantee current-year closing merit or admission.'},
+  {id:'official-test-date-2026',title:'PU Undergraduate Admission Test date sheet — 2026–27 (archive)',category:'Entry Test',audience:'Undergraduate',resourceType:'Official date sheet',url:'https://pu.edu.pk/document/datesheet/Date-Sheet-for-PU-Admission-Test-for-Undergraduate-Programs-2026-274850.pdf#page=1',sourceLabel:'PU Conduct Branch · checked 22 Dec 2026',historical:true,featured:true,note:'Dated 3 June 2026. Historical session only; do not treat as next test schedule.'},
+  {id:'official-downloads',title:'PU forms and downloads directory',category:'Admission Documents',audience:'Students',resourceType:'Official form directory',url:'https://pu.edu.pk/page/downloads',sourceLabel:'PU · checked 22 Dec 2026',historical:false,featured:true,note:'Find the correct form on PU. Confirm applicable version and office first.'},
+  {id:'official-sample',title:'PU subject sample papers directory',category:'Test Preparation',audience:'Students',resourceType:'Official sample papers directory',url:'https://pu.edu.pk/page/show/sample-paper.html',sourceLabel:'PU · checked 22 Dec 2026',historical:false,featured:true,note:'General subject examples. Not certified as the current entry-test format.'}
+];
+
+if(typeof window !== 'undefined') window.PU_WALY_DOCUMENTS=PU_WALY_DOCUMENTS;

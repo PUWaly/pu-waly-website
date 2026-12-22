@@ -1,0 +1,148 @@
+{
+  "sources": [
+    {
+      "title": "Admission notices",
+      "url": "https://pu.edu.pk/home/admission_notices",
+      "scope": "All intakes · confirm current notice",
+      "kind": "Admissions",
+      "checked": "2026-12-22"
+    },
+    {
+      "title": "Admission rules",
+      "url": "https://pu.edu.pk/downloads/Admission-Regulations-Book.pdf",
+      "scope": "2026–27 · confirm applicable programme and intake",
+      "kind": "Admissions",
+      "checked": "2026-12-22"
+    },
+    {
+      "title": "Graduate notice 726",
+      "url": "https://pu.edu.pk/home/admission_notice/726",
+      "scope": "Spring 2027 graduate only",
+      "kind": "Admissions",
+      "checked": "2026-12-22"
+    },
+    {
+      "title": "2026–27 fee and dues schedule",
+      "url": "https://pu.edu.pk/downloads/Dues-Fee-Schedule-for-the-Year-2026-27.pdf",
+      "scope": "Fall 2026 / Spring 2027 · cohort and mode-specific",
+      "kind": "Fees",
+      "checked": "2026-12-22"
+    },
+    {
+      "title": "Semester calendar 399",
+      "url": "https://pu.edu.pk/page/detail/calendar-2026-27-semester-system-exams.html",
+      "scope": "Selected semester groups, 2026–27",
+      "kind": "Exams",
+      "checked": "2026-12-22"
+    },
+    {
+      "title": "Scholarship directory",
+      "url": "https://scholarships.pu.edu.pk/",
+      "scope": "Scheme-specific conditions, no open-window claim",
+      "kind": "Scholarships",
+      "checked": "2026-12-22"
+    },
+    {
+      "title": "Hostel guidance",
+      "url": "https://pu.edu.pk/page/facility/hostels.html",
+      "scope": "Facilities and conditions · confirm vacancies",
+      "kind": "Campus",
+      "checked": "2026-12-22"
+    },
+    {
+      "title": "Transport route charts",
+      "url": "https://pu.edu.pk/page/show/PU-Routes-Buses.html",
+      "scope": "Published routes · confirm with PU before travel",
+      "kind": "Campus",
+      "checked": "2026-12-22"
+    },
+    {
+      "title": "Library",
+      "url": "https://www.pulibrary.edu.pk/",
+      "scope": "Library services and collections",
+      "kind": "Campus",
+      "checked": "2026-12-22"
+    },
+    {
+      "title": "Contact directory",
+      "url": "https://pu.edu.pk/page/show/contact-us.html",
+      "scope": "Published institutional contacts",
+      "kind": "Campus",
+      "checked": "2026-12-22"
+    },
+    {
+      "title": "DSA complaint portal",
+      "url": "https://pu.edu.pk/dsa/complaint.html",
+      "scope": "Institutional complaint procedures, not PU Waly",
+      "kind": "Campus",
+      "checked": "2026-12-22"
+    },
+    {
+      "title": "Winter recess notification · 17 December 2026",
+      "url": "https://pu.edu.pk/home/section/exam/17663",
+      "scope": "Teaching departments · recess 25 Dec–1 Jan; teaching departments reopen 4 Jan 2027. See notification image.",
+      "kind": "Exams",
+      "checked": "2026-12-22"
+    }
+  ],
+  "scholarships": [
+    {
+      "title": "Honhaar Undergraduate Scholarship 2026",
+      "url": "https://pu.edu.pk/page/show/CM_honhaar-scholarship-2026.html",
+      "scope": "Undergraduate · scheme announcement, confirm programme/semester criteria at linked portal",
+      "kind": "Undergraduate",
+      "checked": "2026-12-22",
+      "deadline": null,
+      "eligibility": "Undergraduate",
+      "status": "Deadline not verified"
+    },
+    {
+      "title": "Honhaar · first-semester announcement 2024",
+      "url": "https://pu.edu.pk/page/show/CM-Honhaar-Scholarship.html",
+      "scope": "Historical first-semester call; not a current application",
+      "kind": "Undergraduate",
+      "checked": "2026-12-22",
+      "deadline": "2024-10-15",
+      "eligibility": "Undergraduate",
+      "status": "Archived"
+    },
+    {
+      "title": "Fulbright reference",
+      "url": "https://pu.edu.pk/page/detail/fulbright_scholarship.html",
+      "scope": "PU reference page · applicable cycle and eligibility not confirmed",
+      "kind": "Unspecified",
+      "checked": "2026-12-22",
+      "deadline": null,
+      "eligibility": "Unspecified",
+      "status": "Deadline not verified"
+    },
+    {
+      "title": "PU scholarship directory",
+      "url": "https://scholarships.pu.edu.pk/",
+      "scope": "Review scheme-specific criteria and deadline",
+      "kind": "Unspecified",
+      "checked": "2026-12-22",
+      "deadline": null,
+      "eligibility": "Unspecified",
+      "status": "Reference only"
+    }
+  ],
+  "corrections": [
+    {
+      "title": "Consistent status for winter recess",
+      "url": "https://pu.edu.pk/home/section/exam/17663",
+      "scope": "V9.3 used inconsistent status labels. V10 uses one interval/status and links the newer 17 December PU notification: teaching departments reopen 4 January. Recess dates unchanged.",
+      "kind": "Exams",
+      "checked": "2026-12-22",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "Programme scope carried through Explorer",
+      "url": "https://pu.edu.pk/downloads/Admission-Regulations-Book.pdf",
+      "scope": "V9.3 dropped search campus/session when opening programme; V10 preserves compatible context and asks for confirmation when it conflicts. No formula change.",
+      "kind": "Admissions",
+      "checked": "2026-12-22",
+      "date": "2026-12-22"
+    }
+  ]
+}
