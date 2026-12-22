@@ -6,7 +6,9 @@ root=Path(__file__).resolve().parent
 dest=root/'dist'
 if dest.is_symlink() or (dest.exists() and not (dest/'.generated').is_file()):
     raise SystemExit('Unrecognized dist folder. Move it aside before building.')
-with tempfile.TemporaryDirectory(dir=root.parent,prefix='pu-stage-') as tmp:
+# Netlify's clone is writable, but its parent directory is not.
+# Keep staging on the same filesystem as dist for the final rename.
+with tempfile.TemporaryDirectory(dir=root,prefix='.pu-waly-stage-') as tmp:
     stage=Path(tmp)
     for f in root.iterdir():
         if f.is_file() and (f.suffix in ('.py','.html','.js','.css','.json','.txt','.webmanifest','.png','.svg','.template','.ttf') or f.name=='_headers'):
