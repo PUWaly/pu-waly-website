@@ -20,8 +20,8 @@ export function postgres(url,key){
   },
   async get(id){return (await call('GET',where(id)))[0]},
   insert:r=>call('POST','',r),
-  async change(id,item,rev){
-   const rows=await call(item?'PATCH':'DELETE',where(id)+'&item->>rev=eq.'+rev,item?{item}:undefined)
+  async change(id,item,rev,attachment){
+   const rows=await call(item?'PATCH':'DELETE',where(id)+'&item->>rev=eq.'+rev,item?{item,...(attachment!==undefined?{attachment}:{})}:undefined)
    if(!rows.length)throw Error('conflict')
   }
  }

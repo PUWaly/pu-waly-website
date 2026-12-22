@@ -101,7 +101,7 @@ async function items133(host){
  <label>Campus and approximate location<input required name="place" maxlength="100"></label>
  <label>Date<input type="date" required name="date" max="${new Date(Date.now()+18000000).toISOString().slice(0,10)}"></label>
  <label>Public description<textarea name="body" maxlength="650" required></textarea></label>
- <label>Photo for moderator only · up to 2 MB<input type="file" name="photo" accept="image/png,image/jpeg,image/webp"></label>
+ <label>Quarantined photo for moderator only · up to 2 MB<input type="file" name="photo" accept="image/png,image/jpeg,image/webp"></label>
  ${contact133+consent133}<button>Submit report for review</button><output role="status"></output></form></details>`
  if(!host.isConnected)return
  const report=host.querySelector('form')
@@ -154,16 +154,28 @@ function admin133(host){
  queue.replaceChildren()
  const {rows}=await api({action:'list'},token)
  host.querySelector('.reload134').hidden=host.querySelector('.out134').hidden=false
- msg.textContent=rows.length+' entries. Edits return published posts to review. Remove identifying details before approval. Scan downloads before opening. Verify claims privately before resolving both records.'
+ msg.textContent=rows.length+' entries. Edits return published posts to review. Remove identifying details before approval. Files remain quarantined until scanned or discarded. Never open an unscanned file. Verify claims privately before resolving both records.'
  for(const r of rows.reverse()){
  const a=document.createElement('article')
  a.innerHTML=`<h3>${e(r.kind)} · ${e(r.state)}</h3><p>${e(r.id)} · ${e(new Date(r.created).toLocaleDateString())}</p><p>${e(r.contact)} ${r.parent?'Listing '+e(r.parent):''}</p>${['title','body','place','date','category','nickname','advice'].filter(k=>k in r).map(k=>'<label>'+k+'<textarea name="'+k+'">'+e(r[k])+'</textarea></label>').join('')}`
- for(const action of ['edit',...(r.kind==='claim'?[]:['approve']),'reject','resolve','delete',...(r.hasFile?['file']:[])]){
- const b=document.createElement('button');b.textContent=action
+ if(r.hasFile){
+ const status=document.createElement('p');status.textContent=r.attachmentScan?.status==='owner-attested-clean'?'Attachment: owner recorded clean scan ('+r.attachmentScan.scanner+'). Never public.':'Attachment: quarantined. Scan or discard before approving.';a.append(status)
+ }
+ for(const action of ['edit',...(r.kind==='claim'?[]:['approve']),'reject','resolve','delete',...(r.hasFile?['file','scan-clean','discard-file']:[])]){
+ const b=document.createElement('button');b.textContent=({'file':'Download quarantined file for scanning','scan-clean':'Record clean antivirus scan','discard-file':'Discard attachment'})[action]||action
+ if(action==='approve'&&r.hasFile&&r.attachmentScan?.status!=='owner-attested-clean'){b.disabled=true;b.title='Scan or discard the attachment first'}
  b.onclick=async()=>{
  if(['delete','approve'].includes(action)&&!confirm(action==='approve'?'Publish these reviewed fields publicly?':'Permanently delete this entry and attachment?'))return
+ let scan={}
+ if(action==='file'&&!confirm('Untrusted attachment. Save it without opening to a private folder, then scan it with an updated antivirus. Continue only if your scanner is ready.'))return
+ if(action==='discard-file'&&!confirm('Permanently remove this attachment? The text will remain for moderation.'))return
+ if(action==='scan-clean'){
+  const scanner=prompt('Enter the antivirus used: Microsoft Defender, ClamAV, or Other updated antivirus');if(!['Microsoft Defender','ClamAV','Other updated antivirus'].includes(scanner))return
+  if(!confirm('I scanned this exact downloaded file with current antivirus definitions and received a clean result. I understand this is my attestation, not an automated scan.'))return
+  scan={scanner,confirmed:true}
+ }
  try{
- const result=await api({action,id:r.id,rev:r.rev,...Object.fromEntries([...a.querySelectorAll('textarea')].map(t=>[t.name,t.value]))},token)
+ const result=await api({action,id:r.id,rev:r.rev,...scan,...Object.fromEntries([...a.querySelectorAll('textarea')].map(t=>[t.name,t.value]))},token)
  if(action==='file'){
  const link=document.createElement('a')
  link.href='data:application/octet-stream;base64,'+result.attachment.data;link.download='private-'+r.id+'.bin';link.click()
@@ -194,11 +206,11 @@ function board(){
  ${k==='group'?`<section class="focus132"><h2>PU Waly WhatsApp Channel</h2><p>Follow our independent student community for free guidance and updates.</p><a href="${channel}" target="_blank" rel="noopener noreferrer">Open WhatsApp channel ↗</a></section>`:''}
  ${!k?`<p>Choose a topic above or <a href="opportunities.html">browse opportunities</a>.</p>`:''}
  <details ${['rules','report'].includes(k)?'open':''}><summary>Privacy, corrections & safety</summary><p>Use this free independent guide at your discretion. PU decides admissions. We do not process applications or payments. Only submit content you can share. Moderators may edit, decline or remove posts. Request removal or a correction via our contact links. Never include credentials or private documents.</p><p>Check the publication date and original notice with the relevant department. Never send private documents, IDs, passwords or money. For serious complaints use <a href="${DATA9.refs.sources.complaints}">PU’s Directorate of Students Affairs ↗</a> directly.</p><p>Both positive and negative accounts are welcome under the same rules. We exclude attacks, private identifying details, harassment, unsupported personal accusations and paid offers. Views belong to contributors. Nothing here verifies enrolment or implies endorsement.</p><a href="index.html#community">Check a correction ↗</a></details>
- ${k==='experience'?`<section class="review-composer13" aria-labelledby="review-title13"><h2 id="review-title13">Share your experience</h2><p>Help the next student with honest, constructive feedback. Share what helped, what was difficult, and your advice. All submissions require moderation and may appear anonymously or under a nickname. Attachments stay private.</p><p class="availability">Preview only · submissions are closed. Drafts last only while this page stays open.</p>
+ ${k==='experience'?`<section class="review-composer13" aria-labelledby="review-title13"><h2 id="review-title13">Share your experience</h2><p>Help the next student with honest, constructive feedback. Share what helped, what was difficult, and your advice. All submissions require moderation and may appear anonymously or under a nickname. Attachments are quarantined, checked privately, and never published.</p><p class="availability">Preview only · submissions are closed. Drafts last only while this page stays open.</p>
  <form id="xp9" autocomplete="off"><label for="review-program13">Programme or department (optional)<input maxlength="100" id="review-program13" name="program" type="text" placeholder="e.g. BS Computer Science"></label>
  <label>Nickname (optional)<input maxlength="40" name="nickname"></label><label>Advice for the next student (optional)<input maxlength="250" name="advice"></label><label for="review-body13">Your review<textarea id="review-body13" name="review" maxlength="650" required placeholder="Write about your experience…"></textarea></label>
  <div class="review-meta13"><span>Do not include names, roll numbers, IDs, credentials or private allegations.</span><span id="review-count13">0 / 650</span></div>
- <div class="attach-row13"><input type="file" id="review-file13" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" aria-describedby="review-file-limit13"><label class="attach-label13" for="review-file13"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 12l6-6a4 4 0 0 1 6 6l-8 8a6 6 0 0 1-8-8l8-8M8 12a2 2 0 0 0 3 3l6-6"/></svg>Attach file</label><span id="review-file-limit13" class="attachment-name13">Optional · max 2 MB · JPG, PNG, WebP or PDF</span><span id="review-filename13" class="attachment-name13" aria-live="polite"></span><button type="button" id="review-remove13" class="remove-attachment13" hidden>Remove</button></div>
+ <div class="attach-row13"><input type="file" id="review-file13" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" aria-describedby="review-file-limit13"><label class="attach-label13" for="review-file13"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 12l6-6a4 4 0 0 1 6 6l-8 8a6 6 0 0 1-8-8l8-8M8 12a2 2 0 0 0 3 3l6-6"/></svg>Attach file</label><span id="review-file-limit13" class="attachment-name13">Optional · quarantined · max 2 MB · JPG, PNG, WebP or PDF</span><span id="review-filename13" class="attachment-name13" aria-live="polite"></span><button type="button" id="review-remove13" class="remove-attachment13" hidden>Remove</button></div>
  <label class="review-consent13"><input type="checkbox" id="review-consent13" required> I consent to private editorial review. I have removed identifying information, including from any attachment.</label>
  <button type="submit" class="review-submit13" disabled>Submissions not yet open</button><small id="review-mode13">Preview only. Nothing is uploaded or published. Do not attach personal documents.</small><p role="status" aria-live="polite"></p></form></section>`:''}
  <div class="fields8"><label>Search topic or department<input type="search" id="query8"></label><label>Event or deadline through<input type="date" id="by8"></label></div><div id="feed8" class="cards8"></div>`;

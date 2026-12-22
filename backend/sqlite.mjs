@@ -14,9 +14,9 @@ export function localStore(){
  list:()=>db.prepare('SELECT id,item FROM records ORDER BY rowid').all().map(parse),
  get:id=>parse(db.prepare('SELECT * FROM records WHERE id=?').get(id)),
  insert:r=>db.prepare('INSERT INTO records VALUES(?,?,?)').run(r.id,JSON.stringify(r.item),JSON.stringify(r.attachment)),
- change(id,item,rev){
+ change(id,item,rev,attachment){
  const where=" WHERE id=? AND json_extract(item,'$.rev')=?"
- const op=item?db.prepare('UPDATE records SET item=?'+where).run(JSON.stringify(item),id,rev):db.prepare('DELETE FROM records'+where).run(id,rev)
+ const op=item?(attachment!==undefined?db.prepare('UPDATE records SET item=?,attachment=?'+where).run(JSON.stringify(item),JSON.stringify(attachment),id,rev):db.prepare('UPDATE records SET item=?'+where).run(JSON.stringify(item),id,rev)):db.prepare('DELETE FROM records'+where).run(id,rev)
  if(!op.changes)throw Error('conflict')
  }}
 }

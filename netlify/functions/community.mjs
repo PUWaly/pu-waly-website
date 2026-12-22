@@ -46,6 +46,7 @@ export async function handle(req,db,key){
   const item={kind,...fields(x,kind),contact,parent,created:Date.now(),state:'pending',rev:1}
   const row={id:randomUUID(),item,attachment:attachment(x.attachment,kind)}
   item.hasFile=!!row.attachment
+  if(row.attachment)item.attachmentScan={status:'quarantined',sha256:hash(Buffer.from(row.attachment.data,'base64')).toString('hex')}
   await db.insert(row)
   return reply({pending:true},201)
  }
@@ -55,10 +56,27 @@ export async function handle(req,db,key){
  const row=await db.get(id)
  if(!row||row.item.rev!==x.rev)return reply({},409)
  const i=row.item
- if(action==='file')return reply({attachment:row.attachment})
+ if(action==='file'){
+  if(!row.attachment)return reply({},404)
+  return reply({attachment:row.attachment}) // Owner-only raw data; never render or publish.
+ }
+ if(action==='discard-file'){
+  if(!row.attachment)throw Error()
+  i.hasFile=false;delete i.attachmentScan;i.rev++
+  await db.change(id,i,x.rev,null)
+  return reply({ok:true})
+ }
+ if(action==='scan-clean'){
+  if(!row.attachment||x.confirmed!==true||!['Microsoft Defender','ClamAV','Other updated antivirus'].includes(x.scanner))throw Error()
+  const digest=hash(Buffer.from(row.attachment.data,'base64')).toString('hex')
+  i.attachmentScan={status:'owner-attested-clean',sha256:digest,scanner:x.scanner,checkedAt:Date.now()};i.rev++
+  await db.change(id,i,x.rev)
+  return reply({ok:true})
+ }
  if(action==='delete'){await db.change(id,null,x.rev);return reply({ok:true})}
  if(['approve','edit'].includes(action)&&i.kind!=='claim'&&Object.values(fields(x,i.kind)).some(v=>/[^\s@]+@[^\s@]+\.[^\s@]+|\b\d{5}-?\d{7}-?\d\b|(?:\+92|0)3\d{2}[ -]?\d{7}\b/.test(v)))return reply({error:'private details'},422)
  if(action==='approve'&&i.kind!=='claim'){
+  if(row.attachment&&(i.attachmentScan?.status!=='owner-attested-clean'||i.attachmentScan.sha256!==hash(Buffer.from(row.attachment.data,'base64')).toString('hex')))return reply({error:'attachment must be scanned or discarded'},422)
   Object.assign(i,fields(x,i.kind))
   if(i.kind!=='review')i.expires??=Date.now()+60*86400000
   i.state='approved'
