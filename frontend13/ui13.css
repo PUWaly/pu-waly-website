@@ -97,3 +97,11 @@ html{scroll-padding-top:86px}body.v13{--gold:#ffd465;--navy:#081d43;display:bloc
 @media(prefers-reduced-motion:no-preference){.desk133 article,.desk133 button{transition:transform .18s ease,filter .18s ease}.desk133 button:hover{transform:translateY(-2px)}}
 .v13 .mobile-brand img.logo132{width:43px;height:43px;background:transparent;padding:0}
 .v13 .desk133 [hidden]{display:none!important}.v13 .desk133 .refresh134{background:var(--muted-surface);color:var(--text);border:1px solid var(--line)}.desk133 .sync134{font-size:.85rem}
+
+/* Reserve space for Netlify's free-plan badge when present. */
+@media(max-width:820px){
+ body.v13:has(#nl-badge-frame) .bottom-nav{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+ body.v13:has(#nl-badge-frame) .page-content{padding-bottom:calc(162px + env(safe-area-inset-bottom))}
+ body.v13:has(#nl-badge-frame) :focus{scroll-margin-bottom:150px}
+}
+@media(min-width:821px){body.v13:has(#nl-badge-frame) .whatsapp13{bottom:76px}}
