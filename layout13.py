@@ -213,15 +213,43 @@ def apply(out,base="",community_enabled=False):
           "explore13":"Find Punjab University programs by campus, qualification and shift. Check entry requirements and follow links to official PU sources.",
           "library13":"Browse Punjab University past papers, course outlines and study resources by subject and session."
         }
+        descriptions.update({
+            "404":"This PU Waly page could not be found. Return to the homepage or browse Punjab University programs.",
+            "sitemap":"Browse the full PU Waly directory of Punjab University programs and open individual program guides.",
+            "network":"Find lost items, share a student experience and browse moderated Punjab University community resources.",
+            "student":"Use the GPA calculator and find PU date sheets, calendars, bus routes and student resources.",
+            "calculator":"Estimate your Punjab University admission aggregate for supported programs and compare available historical merit lists.",
+            "guidance":"Search independent PU Waly guidance on eligibility, program fees, merit and official Punjab University resources."
+        })
+        titles={"student":"Student Tools, GPA Calculator and Date Sheets | PU Waly","calculator":"Punjab University Merit Calculator | PU Waly","about":"About PU Waly | Independent Student Community"}
+        script=out/"script.js"
+        js=script.read_text(encoding="utf8")
+        script.write_text(js.replace("function setProgramMeta(program){","function setProgramMeta(program){\n  if(document.getElementById('programDetail')?.dataset.id)return;"),encoding="utf8")
         for path in out.rglob("*.html"):
             page=path.read_text(encoding="utf8")
             if path.parent==out and path.stem in descriptions:
                 page=page.replace("Independent student guidance for Punjab University.",descriptions[path.stem])
+            if path.parent==out and path.stem in titles:
+                page=re.sub(r"<title>.*?</title>",lambda m:"<title>"+titles[path.stem]+"</title>",page)
+            if path.parent==out and path.stem in ("network","program"):
+                fallback="Student community" if path.stem=="network" else "Program details"
+                page=re.sub(r"<main\b[^>]*>",lambda m:m[0]+"<h1>"+fallback+"</h1>",page,count=1)
+            desc=descriptions.get(path.stem)
+            if path.parent.name=="programs":
+                label=html.unescape(re.search(r"<title>(.*?)</title>",page)[1]).split(" | PU Waly")[0]
+                desc=label+". Check Punjab University program details and confirm current requirements with PU."
+            if desc:
+                page=re.sub(r'<meta (?:name="description"|property="og:description")[^>]*>',"",page)
+                value=html.escape(desc,quote=True)
+                page=page.replace("</head>",f'<meta name="description" content="{value}"><meta property="og:description" content="{value}"></head>')
             if path==out/"index.html":
                 page=page.replace("<title>Home | PU Waly</title>","<title>PU Waly | Punjab University Lahore Admissions, Merit &amp; Programs</title>")
                 page=page.replace('property="og:title" content="Home | PU Waly"', 'property="og:title" content="PU Waly | Punjab University Lahore Admissions, Merit &amp; Programs"')
                 page=page.replace("</head>",'<meta name="google-site-verification" content="n0r4Is9FRAOl0RGDcwexhOfcr7iBgNOi-5ZHd8axsvo"></head>')
             page=re.sub(r'(<(?:link rel="canonical" href|meta property="og:url" content)="https://puwaly[.]netlify[.]app/[^"]+)[.]html"',r'\1"',page)
+            page=re.sub(r'<meta property="og:title"[^>]*>',"",page)
+            title=re.search(r"<title>(.*?)</title>",page)[1]
+            page=page.replace("</head>",f'<meta property="og:title" content="{title}"></head>')
             path.write_text(page,encoding="utf8")
         sitemap=out/"sitemap.xml"
         sitemap.write_text(sitemap.read_text(encoding="utf8").replace(".html</loc>","</loc>"),encoding="utf8")
