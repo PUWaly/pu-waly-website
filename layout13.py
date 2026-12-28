@@ -85,10 +85,10 @@ def feature(icon_name,title,desc,href,tag=""):
 def home():
  return f'''
 <span id="journey" hidden></span><span id="admissions" hidden></span><span id="community" hidden></span><span id="library" hidden></span><span id="updates" hidden></span><span id="tools" hidden></span><span id="campus" hidden></span><span id="careers" hidden></span><noscript><p class="noscript13">Enable JavaScript for search and calculators. <a href="sitemap.html">Browse programmes</a> · <a href="https://pu.edu.pk/home/admission_notices">Official admissions notices</a>.</p></noscript><div id="notice-slot13" hidden></div><section class="hero reveal"><div class="hero-copy"><div class="hero-label"><span></span> Guiding Applicants. Connecting Students.</div><h1>Your PU journey.<br> <em>Made simpler.</em></h1><p>Free, independent guidance for admissions, programs and campus life.</p><form class="hero-search" id="hero-form" action="explore13.html"><label class="hero-field">{icon("search")}<input name="q" id="hero-query" aria-label="Search for a program" placeholder="Try BSCS, BBA or Psychology" autocomplete="off"></label><button type="submit">Find programs {icon("arrow")}</button></form><div class="suggestions"><span>Popular</span><a href="explore13.html?q=BSCS">BSCS</a><a href="explore13.html?q=BBA">BBA</a><a href="explore13.html?q=Psychology">Psychology</a></div></div><div class="hero-photo"><img src="campus.jpg" width="960" height="720" alt="Historic Arts College building and gardens, Allama Iqbal Campus, Lahore"><div class="photo-caption">{icon("pin")} Allama Iqbal Campus <a aria-label="Photo credit and license" href="https://commons.wikimedia.org/wiki/File:PU_Old_Campus.jpg" title="Photo by Hafizabadi, CC BY-SA 4.0">↗</a></div></div></section>
-<section class="journey reveal"><div class="section-head"><div><h2>What brings you here?</h2></div><div class="segmented" aria-label="Student journey"><button type="button" data-journey="applicant" aria-pressed="true">I’m applying</button><button type="button" data-journey="student" aria-pressed="false">I’m a student</button></div></div>
+<section class="journey reveal"><div class="section-head"><div><h2>What brings you here?</h2></div><div class="segmented" role="group" aria-label="Student journey"><button type="button" data-journey="applicant" aria-pressed="true">I’m applying</button><button type="button" data-journey="student" aria-pressed="false">I’m a student</button></div></div>
 <div class="feature-grid" id="applicant-cards">
 {feature("graduate","Admission guide","Understand eligibility, tests and next steps.","admission-guide.html")}
-{feature("calc","Check my merit","Calculate an estimate and compare available lists.","calculator.html","Selected programs")}
+{feature("calc","Check my merit","Estimate merit for selected programs and compare past lists.","calculator.html")}
 {feature("compass","Program explorer","Find courses by campus, level and shift.","explore13.html")}
 </div><div class="feature-grid" id="student-cards" hidden>
 {feature("book","Past papers","Browse official subject archives and resources.","library13.html?category=papers12")}
@@ -193,6 +193,38 @@ def apply(out,base="",community_enabled=False):
     if community_enabled:
         page=out/"network.html"
         page.write_text(page.read_text(encoding="utf8").replace("</head>",'<meta name="community-api" content="enabled"></head>'),encoding="utf8")
+    # Keep scope visible in the card copy. Animate only the selected segment.
+    with (out/"ui13.css").open("a",encoding="utf8") as css:
+        css.write("""
+.journey .segmented{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--line);border-radius:28px;padding:4px;isolation:isolate;max-width:100%}
+.journey .segmented button{position:relative;min-height:44px;border-radius:24px;color:var(--text);background:transparent;padding:6px 12px}
+.journey .segmented button[aria-pressed=true]{color:#102344;background:#ffda74}
+.journey .segmented button:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+@supports selector(:has(*)){
+.journey .segmented::before{content:"";position:absolute;inset-block:4px;inset-inline-start:4px;width:calc(50% - 4px);background:#ffda74;border-radius:24px;transition:inset-inline-start .22s ease}
+.journey .segmented:has(button:last-child[aria-pressed=true])::before{inset-inline-start:50%}
+.journey .segmented button[aria-pressed=true]{background:transparent}
+}
+@media(prefers-reduced-motion:reduce){.journey .segmented::before,.journey .segmented button{transition:none}}
+""")
+    if base=="https://puwaly.netlify.app":
+        descriptions={
+          "index":"Explore Punjab University Lahore programs, admission steps, merit estimates and campus resources with PU Waly, a free independent student community.",
+          "explore13":"Find Punjab University programs by campus, qualification and shift. Check entry requirements and follow links to official PU sources.",
+          "library13":"Browse Punjab University past papers, course outlines and study resources by subject and session."
+        }
+        for path in out.rglob("*.html"):
+            page=path.read_text(encoding="utf8")
+            if path.parent==out and path.stem in descriptions:
+                page=page.replace("Independent student guidance for Punjab University.",descriptions[path.stem])
+            if path==out/"index.html":
+                page=page.replace("<title>Home | PU Waly</title>","<title>PU Waly | Punjab University Lahore Admissions, Merit &amp; Programs</title>")
+                page=page.replace('property="og:title" content="Home | PU Waly"', 'property="og:title" content="PU Waly | Punjab University Lahore Admissions, Merit &amp; Programs"')
+                page=page.replace("</head>",'<meta name="google-site-verification" content="n0r4Is9FRAOl0RGDcwexhOfcr7iBgNOi-5ZHd8axsvo"></head>')
+            page=re.sub(r'(<(?:link rel="canonical" href|meta property="og:url" content)="https://puwaly[.]netlify[.]app/[^"]+)[.]html"',r'\1"',page)
+            path.write_text(page,encoding="utf8")
+        sitemap=out/"sitemap.xml"
+        sitemap.write_text(sitemap.read_text(encoding="utf8").replace(".html</loc>","</loc>"),encoding="utf8")
     worker=(out.parent/"worker.template").read_text(encoding="utf8")
     assets=sorted(p.name for p in out.iterdir() if p.is_file() and p.suffix in {".html",".js",".css",".ttf",".png",".svg",".jpg",".webmanifest"} and p.name!="sw.js")
     digest=hashlib.sha256(worker.encode())
